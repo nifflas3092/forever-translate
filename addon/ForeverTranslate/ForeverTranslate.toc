@@ -1,5 +1,6 @@
 ## Interface: 16001
-## Title: Forever Translate
+## Title: |cffe5603aForever Translate|r
+## IconTexture: Interface\AddOns\ForeverTranslate\Media\icon
 ## Notes: English hints for foreign WoW chat slang, plus full translation with the free Forever Translate desktop app.
 ## Author: Khabana
 ## Version: 0.1.0
