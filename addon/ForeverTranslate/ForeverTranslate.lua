@@ -45,19 +45,8 @@ local seq = 0
 local shownAt = 0
 local bridge, textures = nil, {}
 
--- Brand colours, matching the Ft speech-bubble logo
-local CORAL = "|cffe5603a"
-local MUSTARD = "|cffe8b04a"
-local ICON = "|TInterface\\AddOns\\ForeverTranslate\\Media\\icon:0|t"
-local PREFIX = ICON .. " " .. CORAL .. "Forever Translate:|r "
-
 local function Print(msg)
-  DEFAULT_CHAT_FRAME:AddMessage(PREFIX .. msg)
-end
-
--- A help line: the command in mustard, then what it does
-local function Help(command, text)
-  Print(MUSTARD .. command .. "|r - " .. text)
+  DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffForever Translate:|r " .. msg)
 end
 
 local function CopyDefaults(src, dst)
@@ -236,7 +225,7 @@ frame:SetScript("OnEvent", function(self, event, ...)
       pcall(self.RegisterEvent, self, chatEvent)
     end
     self:SetScript("OnUpdate", OnUpdate)
-    Print("loaded. Type " .. MUSTARD .. "/ftr|r for options.")
+    Print("loaded. Type /ftr for options.")
   else
     OnChat(event, ...)
   end
@@ -275,16 +264,16 @@ SlashCmdList.FOREVERTRANSLATE = function(input)
     Print(arg .. " is now " .. (db.channels[arg] and "on" or "off") .. ".")
   else
     Print("commands:")
-    Help("/ftr on, /ftr off", "turn sending on or off")
-    Help("/ftr test", "send 3 sample messages to the app")
-    Help("/ftr gloss", "turn the grey English slang hints on or off")
-    Help("/ftr move", "unlock the strip so you can drag it; again to lock")
-    Help("/ftr reset", "put the strip back in the bottom-left corner")
+    Print("/ftr on, /ftr off - turn sending on or off")
+    Print("/ftr test - send 3 sample messages to the app")
+    Print("/ftr gloss - turn the grey English slang hints on or off")
+    Print("/ftr move - unlock the strip so you can drag it; again to lock")
+    Print("/ftr reset - put the strip back in the bottom-left corner")
     local list = {}
     for name, on in pairs(db.channels) do
       list[#list + 1] = name .. (on and "" or " (off)")
     end
     table.sort(list)
-    Help("/ftr channel <name>", "toggle one of: " .. table.concat(list, ", "))
+    Print("/ftr channel <name> - toggle one of: " .. table.concat(list, ", "))
   end
 end
